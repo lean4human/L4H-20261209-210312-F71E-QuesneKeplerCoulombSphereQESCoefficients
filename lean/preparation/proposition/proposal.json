@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$m\\ge2$ is an integer. The rescaled coupling $Q$ and the spherical curvature $\\kappa$ are positive reals. The positive constants $b_j$ and $c_j^{(k)}$ depend on the discrete indices and $m$ alone. The unknowns and the uniqueness assertion concern the real coordinates $a_0,\\ldots,a_m$.",
+      "id": "parameter-domains",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    ∃ b : ℕ → ℝ, ∃ c : ℕ → ℕ → ℝ,\n      QuesneKCCoefficients.PositiveConstants m b c ∧\n      ∀ Q κ : ℝ, 0 < Q → 0 < κ →\n        (∃ a : ℕ → ℝ, QuesneKCCoefficients.System m Q κ a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for each $m\\ge2$ there are positive constants $b=(b_1,\\ldots,b_\\mu)$ and $c^{(k)}=(c_j^{(k)})_{1\\le j\\le\\lfloor(m-1)/2\\rfloor-k}$ for $0\\le k\\le\\lfloor(m-1)/2\\rfloor$",
+      "id": "positive-constant-ranges",
+      "lean_fragment": "def QuesneKCCoefficients.PositiveConstants (m : ℕ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) : Prop :=\n  (∀ j ∈ Finset.Icc 1 (m / 2), 0 < b j) ∧\n  (∀ k, k ≤ (m - 1) / 2 →\n    ∀ j ∈ Finset.Icc 1 ((m - 1) / 2 - k), 0 < c k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n(m+1)a_0-a_1&=1,\\\\\nmQa_0-Qa_1-\\sum_{k=1}^{\\mu}a_{2k}&=0,\\\\\n(m-2k)a_{2k}-Qa_{2k+1}-\\sum_{\\ell=k+1}^{\\mu}a_{2\\ell}&=0\n   && (1\\le k\\le\\lfloor(m-1)/2\\rfloor),\\\\\n\\kappa(m+1-2k)(a_{2k-1}-a_{2k+1})-Qa_{2k}&=0\n   && (1\\le k\\le\\mu-1),\\\\\n\\begin{cases}\n2\\kappa a_{m-2}-Qa_{m-1}-2\\kappa a_m,& m\\equiv 1\\pmod 2,\\\\\n\\kappa a_{m-1}-Qa_m,& m\\equiv 0\\pmod 2\n\\end{cases}&=0.\n\\end{aligned}\n$$",
+      "id": "linear-system",
+      "lean_fragment": "def QuesneKCCoefficients.System (m : ℕ) (Q κ : ℝ) (a : ℕ → ℝ) : Prop :=\n  ((m : ℝ) + 1) * a 0 - a 1 = 1 ∧\n  (m : ℝ) * Q * a 0 - Q * a 1 -\n    (∑ k ∈ Finset.Icc 1 (m / 2), a (2 * k)) = 0 ∧\n  (∀ k ∈ Finset.Icc 1 ((m - 1) / 2),\n    ((m : ℝ) - 2 * (k : ℝ)) * a (2 * k) -\n      Q * a (2 * k + 1) -\n      (∑ l ∈ Finset.Icc (k + 1) (m / 2), a (2 * l)) = 0) ∧\n  (∀ k ∈ Finset.Icc 1 (m / 2 - 1),\n    κ * ((m : ℝ) + 1 - 2 * (k : ℝ)) * a (2 * k - 1) -\n      Q * a (2 * k) -\n      κ * ((m : ℝ) + 1 - 2 * (k : ℝ)) * a (2 * k + 1) = 0) ∧\n  ((1 - (-1 : ℝ) ^ m) / 2) *\n      (2 * κ * a (m - 2) - Q * a (m - 1) - 2 * κ * a m) +\n    ((1 + (-1 : ℝ) ^ m) / 2) *\n      (κ * a (m - 1) - Q * a m) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nS_n(d)&=Q^{2n}+\\sum_{j=1}^{n}d_j\\kappa^j Q^{2(n-j)},\n& D_\\mu&=S_\\mu(b),\\\\\nP_n^{\\mathrm{odd}}&=\\prod_{r=1}^{n}(Q^2+4r^2\\kappa),\n& P_n^{\\mathrm{even}}&=\\prod_{r=1}^{n}(Q^2+(2r-1)^2\\kappa).\n\\end{aligned}\n$$",
+      "id": "normalized-notation",
+      "lean_fragment": "noncomputable def QuesneKCCoefficients.series (n : ℕ) (d : ℕ → ℝ) (Q κ : ℝ) : ℝ :=\n  Q ^ (2 * n) +\n    ∑ j ∈ Finset.Icc 1 n,\n      d j * κ ^ j * Q ^ (2 * (n - j))\n\nnoncomputable def QuesneKCCoefficients.delta (μ : ℕ) (b : ℕ → ℝ) (Q κ : ℝ) : ℝ :=\n  QuesneKCCoefficients.series μ b Q κ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m=2\\mu+1$, equations (4.19)–(4.21) give\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{odd}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu+1)!}{(2\\mu-2k+1)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{odd}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu+1)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k S_{\\mu-k}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu).\n\\end{aligned}\n$$",
+      "id": "odd-closed-forms",
+      "lean_fragment": "def QuesneKCCoefficients.OddForm (μ : ℕ) (Q κ : ℝ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) (a : ℕ → ℝ) : Prop :=\n  a 0 =\n    (∏ r ∈ Finset.range μ,\n      (Q ^ 2 + 4 * ((r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ ∧\n  (∀ k, 1 ≤ k → k ≤ μ →\n    a (2 * k) =\n      (((2 * μ + 1).factorial : ℝ) /\n        ((2 * μ - 2 * k + 1).factorial : ℝ)) *\n      κ ^ k * Q *\n      (∏ r ∈ Finset.range (μ - k),\n        (Q ^ 2 + 4 * ((r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ) ∧\n  (∀ k, k ≤ μ →\n    a (2 * k + 1) =\n      (((2 * μ + 1).factorial : ℝ) /\n        ((2 * μ - 2 * k).factorial : ℝ)) *\n      κ ^ k * QuesneKCCoefficients.series (μ - k) (c k) Q κ /\n      QuesneKCCoefficients.delta μ b Q κ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m=2\\mu$, equations (4.22)–(4.24) give\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{even}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{even}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu)!}{(2\\mu-2k-1)!}\n\\frac{\\kappa^k Q^2 S_{\\mu-k-1}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu-1).\n\\end{aligned}\n$$",
+      "id": "even-closed-forms",
+      "lean_fragment": "def QuesneKCCoefficients.EvenForm (μ : ℕ) (Q κ : ℝ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) (a : ℕ → ℝ) : Prop :=\n  a 0 =\n    (∏ r ∈ Finset.range μ,\n      (Q ^ 2 + (2 * (r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ ∧\n  (∀ k, 1 ≤ k → k ≤ μ →\n    a (2 * k) =\n      (((2 * μ).factorial : ℝ) /\n        ((2 * μ - 2 * k).factorial : ℝ)) *\n      κ ^ k * Q *\n      (∏ r ∈ Finset.range (μ - k),\n        (Q ^ 2 + (2 * (r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ) ∧\n  (∀ k, k < μ →\n    a (2 * k + 1) =\n      (((2 * μ).factorial : ℝ) /\n        ((2 * μ - 2 * k - 1).factorial : ℝ)) *\n      κ ^ k * Q ^ 2 *\n      QuesneKCCoefficients.series (μ - k - 1) (c k) Q κ /\n      QuesneKCCoefficients.delta μ b Q κ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the system has a unique solution $(a_0,\\ldots,a_m)$ for every $Q,\\kappa>0$, and its coordinates have the following forms.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "        (∃ a : ℕ → ℝ, QuesneKCCoefficients.System m Q κ a) ∧\n        (∀ a : ℕ → ℝ,\n          QuesneKCCoefficients.System m Q κ a → QuesneKCCoefficients.ClosedForms m Q κ b c a) ∧\n        (∀ a a' : ℕ → ℝ,\n          QuesneKCCoefficients.System m Q κ a →\n          QuesneKCCoefficients.System m Q κ a' →\n          ∀ i : ℕ, i ≤ m → a i = a' i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b6792dec7b3749da9af2ad2787eb42b24b2f0eb",
+  "reading": {
+    "en": {
+      "contribution": "The target gives positive parameter-independent coefficients, existence, parity-dependent closed forms and finite-coordinate uniqueness for every spherical extension order m ≥ 2.",
+      "credit": "C. Quesne posed the conjecture and computed the cases through m = 7. The fixed TrureTuring declaration result supplies the general proof with explicit coefficient witnesses.",
+      "motivation": "The uniform coefficient formulas determine the two energies in (4.28)–(4.29) through the coefficient a_0 and supply coefficients used in the wavefunctions (4.30)–(4.31).",
+      "statement": "For the $m$-th quasi-exactly solvable extension of the Kepler–Coulomb potential on a sphere, let $m\\ge2$ be an integer, $Q>0$ the rescaled coupling, and $\\kappa>0$ the curvature. Set $\\mu=\\lfloor m/2\\rfloor$. In Quesne’s generating-function construction the real coefficients $a_0,\\ldots,a_m$ satisfy equations (4.13)–(4.17), in order.\n\n$$\n\\begin{aligned}\n(m+1)a_0-a_1&=1,\\\\\nmQa_0-Qa_1-\\sum_{k=1}^{\\mu}a_{2k}&=0,\\\\\n(m-2k)a_{2k}-Qa_{2k+1}-\\sum_{\\ell=k+1}^{\\mu}a_{2\\ell}&=0\n   && (1\\le k\\le\\lfloor(m-1)/2\\rfloor),\\\\\n\\kappa(m+1-2k)(a_{2k-1}-a_{2k+1})-Qa_{2k}&=0\n   && (1\\le k\\le\\mu-1),\\\\\n\\begin{cases}\n2\\kappa a_{m-2}-Qa_{m-1}-2\\kappa a_m,& m\\equiv 1\\pmod 2,\\\\\n\\kappa a_{m-1}-Qa_m,& m\\equiv 0\\pmod 2\n\\end{cases}&=0.\n\\end{aligned}\n$$\n\nProve that for each $m\\ge2$ there are positive constants $b=(b_1,\\ldots,b_\\mu)$ and $c^{(k)}=(c_j^{(k)})_{1\\le j\\le\\lfloor(m-1)/2\\rfloor-k}$ for $0\\le k\\le\\lfloor(m-1)/2\\rfloor$, independent of $Q$ and $\\kappa$, such that the system has a unique solution $(a_0,\\ldots,a_m)$ for every $Q,\\kappa>0$, and its coordinates have the following forms. Use the notation below, with empty products equal to $1$ and empty sums equal to $0$.\n\n$$\n\\begin{aligned}\nS_n(d)&=Q^{2n}+\\sum_{j=1}^{n}d_j\\kappa^j Q^{2(n-j)},\n& D_\\mu&=S_\\mu(b),\\\\\nP_n^{\\mathrm{odd}}&=\\prod_{r=1}^{n}(Q^2+4r^2\\kappa),\n& P_n^{\\mathrm{even}}&=\\prod_{r=1}^{n}(Q^2+(2r-1)^2\\kappa).\n\\end{aligned}\n$$\n\nFor $m=2\\mu+1$, equations (4.19)–(4.21) give\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{odd}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu+1)!}{(2\\mu-2k+1)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{odd}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu+1)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k S_{\\mu-k}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu).\n\\end{aligned}\n$$\n\nFor $m=2\\mu$, equations (4.22)–(4.24) give\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{even}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{even}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu)!}{(2\\mu-2k-1)!}\n\\frac{\\kappa^k Q^2 S_{\\mu-k-1}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu-1).\n\\end{aligned}\n$$\n\nIn §5 Quesne asks to prove the conjecture by finding explicit values of the constants $b_j$ and $c_j^{(k)}$.",
+      "title": "Quesne’s coefficient conjecture for quasi-exactly solvable Kepler–Coulomb extensions on the sphere"
+    },
+    "zh": {
+      "contribution": "目标对每个整数 m ≥ 2 固定与物理参数无关的正系数，断言方程组解的存在性、奇偶两套闭式以及有限系数元组的唯一性。",
+      "credit": "C. Quesne 在第 4.2 节提出猜想，并给出至 m = 7 的算例。TrureTuring 的固定声明 result 给出全量证明和显式系数见证。",
+      "motivation": "统一的超势系数闭式给出式（4.28）至（4.29）所需的 a₀，并提供式（4.30）至（4.31）波函数中使用的系数。",
+      "statement": "考虑球面上开普勒–库仑势的第 $m$ 个准精确可解扩张，其中 $m\\ge2$ 为整数，$Q>0$ 为重标度后的耦合常数，$\\kappa>0$ 为球面曲率。令 $\\mu=\\lfloor m/2\\rfloor$。在 Quesne 的生成函数构造中，实系数 $a_0,\\ldots,a_m$ 满足以下方程，依次对应原文式（4.13）至（4.17）。\n\n$$\n\\begin{aligned}\n(m+1)a_0-a_1&=1,\\\\\nmQa_0-Qa_1-\\sum_{k=1}^{\\mu}a_{2k}&=0,\\\\\n(m-2k)a_{2k}-Qa_{2k+1}-\\sum_{\\ell=k+1}^{\\mu}a_{2\\ell}&=0\n   && (1\\le k\\le\\lfloor(m-1)/2\\rfloor),\\\\\n\\kappa(m+1-2k)(a_{2k-1}-a_{2k+1})-Qa_{2k}&=0\n   && (1\\le k\\le\\mu-1),\\\\\n\\begin{cases}\n2\\kappa a_{m-2}-Qa_{m-1}-2\\kappa a_m,& m\\equiv 1\\pmod 2,\\\\\n\\kappa a_{m-1}-Qa_m,& m\\equiv 0\\pmod 2\n\\end{cases}&=0.\n\\end{aligned}\n$$\n\n证明对每个 $m\\ge2$，存在正实常数 $b=(b_1,\\ldots,b_\\mu)$ 和 $c^{(k)}=(c_j^{(k)})_{1\\le j\\le\\lfloor(m-1)/2\\rfloor-k}$，其中 $0\\le k\\le\\lfloor(m-1)/2\\rfloor$。这些常数与 $Q$ 和 $\\kappa$ 无关。对每组 $Q,\\kappa>0$，该方程组的解 $(a_0,\\ldots,a_m)$ 存在且唯一，并具有如下闭式。使用下列记号，空积取 $1$，空和取 $0$。\n\n$$\n\\begin{aligned}\nS_n(d)&=Q^{2n}+\\sum_{j=1}^{n}d_j\\kappa^j Q^{2(n-j)},\n& D_\\mu&=S_\\mu(b),\\\\\nP_n^{\\mathrm{odd}}&=\\prod_{r=1}^{n}(Q^2+4r^2\\kappa),\n& P_n^{\\mathrm{even}}&=\\prod_{r=1}^{n}(Q^2+(2r-1)^2\\kappa).\n\\end{aligned}\n$$\n\n当 $m=2\\mu+1$ 时，原文式（4.19）至（4.21）为\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{odd}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu+1)!}{(2\\mu-2k+1)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{odd}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu+1)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k S_{\\mu-k}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu).\n\\end{aligned}\n$$\n\n当 $m=2\\mu$ 时，原文式（4.22）至（4.24）为\n\n$$\n\\begin{aligned}\na_0&=\\frac{P_\\mu^{\\mathrm{even}}}{D_\\mu},\\\\\na_{2k}&=\\frac{(2\\mu)!}{(2\\mu-2k)!}\n\\frac{\\kappa^k QP_{\\mu-k}^{\\mathrm{even}}}{D_\\mu}\n&& (1\\le k\\le\\mu),\\\\\na_{2k+1}&=\\frac{(2\\mu)!}{(2\\mu-2k-1)!}\n\\frac{\\kappa^k Q^2 S_{\\mu-k-1}(c^{(k)})}{D_\\mu}\n&& (0\\le k\\le\\mu-1).\n\\end{aligned}\n$$\n\nQuesne 在第 5 节提出通过求出常数 $b_j$ 和 $c_j^{(k)}$ 的显式值来证明这一猜想。",
+      "title": "Quesne 的球面开普勒–库仑势准精确可解扩张系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210312-F71E-QuesneKeplerCoulombSphereQESCoefficients",
+  "review_scope": {
+    "boundary_cases": "At m = 2 the two interior equation families are empty. At k = μ the products are empty and the odd degree-zero bracket is one. In the even case k = μ − 1 is the last odd index and the bracket has degree zero.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter pair there is a solution, every solution obeys the closed forms of its parity, and any two solutions have the same coordinates from zero through m.",
+      "correspondence": "The real-vector problem is represented by natural-indexed real functions. The equation families and formula ranges use only coordinates from zero through m, so any finite tuple can be extended and the assertion of uniqueness recovers exactly finite-tuple uniqueness.",
+      "definitions": "System defines the five equation families. series and delta name the common denominator and the bracket polynomials. OddForm and EvenForm use products whose zero-based Lean index is one less than the manuscript index.",
+      "hypotheses": "The extension order m is natural with 2 ≤ m. The rescaled coupling Q and the positive spherical curvature κ are real. Positive coefficient families are chosen for each m before Q and κ.",
+      "reviewer": "site-review-TFe5Pd7FPJZR9xx-GJNhPb5rLYR_15ONqmTs-xgSOsY",
+      "scope": "The target is the spherical coefficient conjecture of §4.2. The paper supplies finite examples through m = 7. The fixed TrureTuring result supplies a general proof with explicit witnesses, and the separate negative-curvature question is in §5.",
+      "source_statement": "Quesne's arXiv:2206.01033v3, §4.2, pp. 18–19, gives (4.13)–(4.17) and conjectures the formulas (4.19)–(4.24) for every integer m greater than one. Section 5, p. 22, asks for proof by explicit values of the constants."
+    },
+    "dependencies": "Equation (4.18) follows by subtracting (4.14) from Q times (4.13), giving Q a_0 plus the even-index sum equal to Q. The target uses Mathlib reals, natural arithmetic and finite operations. The pinned solution cites the upstream result.",
+    "domains": "Natural-number halves implement the manuscript floors. The sums, products, factorials and bracket indices are confined to their given ranges. Couplings, coefficient witnesses and unknown coordinates are real.",
+    "nonvacuity": "The statement quantifies over nonempty ranges of positive parameters, requires existence for each such pair, and uses a denominator with strictly positive leading term and positive remaining terms.",
+    "preparer": "site-publication-8b6792dec7b3749da9af2ad2787eb42b24b2f0eb",
+    "reviewer": "site-review-TFe5Pd7FPJZR9xx-GJNhPb5rLYR_15ONqmTs-xgSOsY",
+    "source_sha256": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824",
+    "target_digest": "2c3af10719c32d3ac28c187602de6f87ff7f527f42f6c9de429d6a487e89b3cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Quesne"
+    ],
+    "locator": "§4.2, pp. 18–19, system (4.13)–(4.17) and the unnumbered Conjecture with formulas (4.19)–(4.24). §5, p. 22, asks for a proof by finding the constants explicitly. Printed and PDF page numbers coincide.",
+    "path": "README.md",
+    "prior_credit": "C. Quesne posed the conjecture in §4.2 and presented the cases through m = 7. The fixed TrureTuring declaration proves the full assertion for m ≥ 2, with explicit coefficient witnesses.\n\nQuesne 在第 4.2 节提出猜想，并给出至 m = 7 的算例。TrureTuring 的固定声明证明 m ≥ 2 的完整命题，并给出显式的系数见证。",
+    "revision": "8b6792dec7b3749da9af2ad2787eb42b24b2f0eb",
+    "sha256": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824"
+  },
+  "source_digest": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824",
+  "sources": {
+    "README.md": {
+      "sha256": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef QuesneKCCoefficients.System (m : ℕ) (Q κ : ℝ) (a : ℕ → ℝ) : Prop :=\n  ((m : ℝ) + 1) * a 0 - a 1 = 1 ∧\n  (m : ℝ) * Q * a 0 - Q * a 1 -\n    (∑ k ∈ Finset.Icc 1 (m / 2), a (2 * k)) = 0 ∧\n  (∀ k ∈ Finset.Icc 1 ((m - 1) / 2),\n    ((m : ℝ) - 2 * (k : ℝ)) * a (2 * k) -\n      Q * a (2 * k + 1) -\n      (∑ l ∈ Finset.Icc (k + 1) (m / 2), a (2 * l)) = 0) ∧\n  (∀ k ∈ Finset.Icc 1 (m / 2 - 1),\n    κ * ((m : ℝ) + 1 - 2 * (k : ℝ)) * a (2 * k - 1) -\n      Q * a (2 * k) -\n      κ * ((m : ℝ) + 1 - 2 * (k : ℝ)) * a (2 * k + 1) = 0) ∧\n  ((1 - (-1 : ℝ) ^ m) / 2) *\n      (2 * κ * a (m - 2) - Q * a (m - 1) - 2 * κ * a m) +\n    ((1 + (-1 : ℝ) ^ m) / 2) *\n      (κ * a (m - 1) - Q * a m) = 0\n\nnoncomputable def QuesneKCCoefficients.series (n : ℕ) (d : ℕ → ℝ) (Q κ : ℝ) : ℝ :=\n  Q ^ (2 * n) +\n    ∑ j ∈ Finset.Icc 1 n,\n      d j * κ ^ j * Q ^ (2 * (n - j))\n\nnoncomputable def QuesneKCCoefficients.delta (μ : ℕ) (b : ℕ → ℝ) (Q κ : ℝ) : ℝ :=\n  QuesneKCCoefficients.series μ b Q κ\n\ndef QuesneKCCoefficients.OddForm (μ : ℕ) (Q κ : ℝ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) (a : ℕ → ℝ) : Prop :=\n  a 0 =\n    (∏ r ∈ Finset.range μ,\n      (Q ^ 2 + 4 * ((r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ ∧\n  (∀ k, 1 ≤ k → k ≤ μ →\n    a (2 * k) =\n      (((2 * μ + 1).factorial : ℝ) /\n        ((2 * μ - 2 * k + 1).factorial : ℝ)) *\n      κ ^ k * Q *\n      (∏ r ∈ Finset.range (μ - k),\n        (Q ^ 2 + 4 * ((r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ) ∧\n  (∀ k, k ≤ μ →\n    a (2 * k + 1) =\n      (((2 * μ + 1).factorial : ℝ) /\n        ((2 * μ - 2 * k).factorial : ℝ)) *\n      κ ^ k * QuesneKCCoefficients.series (μ - k) (c k) Q κ /\n      QuesneKCCoefficients.delta μ b Q κ)\n\ndef QuesneKCCoefficients.EvenForm (μ : ℕ) (Q κ : ℝ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) (a : ℕ → ℝ) : Prop :=\n  a 0 =\n    (∏ r ∈ Finset.range μ,\n      (Q ^ 2 + (2 * (r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ ∧\n  (∀ k, 1 ≤ k → k ≤ μ →\n    a (2 * k) =\n      (((2 * μ).factorial : ℝ) /\n        ((2 * μ - 2 * k).factorial : ℝ)) *\n      κ ^ k * Q *\n      (∏ r ∈ Finset.range (μ - k),\n        (Q ^ 2 + (2 * (r : ℝ) + 1) ^ 2 * κ)) /\n      QuesneKCCoefficients.delta μ b Q κ) ∧\n  (∀ k, k < μ →\n    a (2 * k + 1) =\n      (((2 * μ).factorial : ℝ) /\n        ((2 * μ - 2 * k - 1).factorial : ℝ)) *\n      κ ^ k * Q ^ 2 *\n      QuesneKCCoefficients.series (μ - k - 1) (c k) Q κ /\n      QuesneKCCoefficients.delta μ b Q κ)\n\ndef QuesneKCCoefficients.ClosedForms (m : ℕ) (Q κ : ℝ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) (a : ℕ → ℝ) : Prop :=\n  (m % 2 = 1 → QuesneKCCoefficients.OddForm (m / 2) Q κ b c a) ∧\n  (m % 2 = 0 → QuesneKCCoefficients.EvenForm (m / 2) Q κ b c a)\n\ndef QuesneKCCoefficients.PositiveConstants (m : ℕ)\n    (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ) : Prop :=\n  (∀ j ∈ Finset.Icc 1 (m / 2), 0 < b j) ∧\n  (∀ k, k ≤ (m - 1) / 2 →\n    ∀ j ∈ Finset.Icc 1 ((m - 1) / 2 - k), 0 < c k j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    ∃ b : ℕ → ℝ, ∃ c : ℕ → ℕ → ℝ,\n      QuesneKCCoefficients.PositiveConstants m b c ∧\n      ∀ Q κ : ℝ, 0 < Q → 0 < κ →\n        (∃ a : ℕ → ℝ, QuesneKCCoefficients.System m Q κ a) ∧\n        (∀ a : ℕ → ℝ,\n          QuesneKCCoefficients.System m Q κ a → QuesneKCCoefficients.ClosedForms m Q κ b c a) ∧\n        (∀ a a' : ℕ → ℝ,\n          QuesneKCCoefficients.System m Q κ a →\n          QuesneKCCoefficients.System m Q κ a' →\n          ∀ i : ℕ, i ≤ m → a i = a' i)\n",
+    "state": "preparing",
+    "target_digest": "2c3af10719c32d3ac28c187602de6f87ff7f527f42f6c9de429d6a487e89b3cf"
+  },
+  "target_id": "proposition"
+}
