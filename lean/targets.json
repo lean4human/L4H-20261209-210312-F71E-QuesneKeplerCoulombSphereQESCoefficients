@@ -24,6 +24,30 @@
           "value": "该命题统一求解整个球面势族的超势系数。Quesne 构造中的前两个能量（4.28）至（4.29）仅依赖 $a_0$，波函数公式（4.30）至（4.31）还用到其余系数。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 2 the two interior equation families are empty. At k = μ the products are empty and the odd degree-zero bracket is one. In the even case k = μ − 1 is the last odd index and the bracket has degree zero.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter pair there is a solution, every solution obeys the closed forms of its parity, and any two solutions have the same coordinates from zero through m.",
+          "correspondence": "The real-vector problem is represented by natural-indexed real functions. The equation families and formula ranges use only coordinates from zero through m, so any finite tuple can be extended and the assertion of uniqueness recovers exactly finite-tuple uniqueness.",
+          "definitions": "System defines the five equation families. series and delta name the common denominator and the bracket polynomials. OddForm and EvenForm use products whose zero-based Lean index is one less than the manuscript index.",
+          "hypotheses": "The extension order m is natural with 2 ≤ m. The rescaled coupling Q and the positive spherical curvature κ are real. Positive coefficient families are chosen for each m before Q and κ.",
+          "reviewer": "site-review-TFe5Pd7FPJZR9xx-GJNhPb5rLYR_15ONqmTs-xgSOsY",
+          "scope": "The target is the spherical coefficient conjecture of §4.2. The paper supplies finite examples through m = 7. The fixed TrureTuring result supplies a general proof with explicit witnesses, and the separate negative-curvature question is in §5.",
+          "source_statement": "Quesne's arXiv:2206.01033v3, §4.2, pp. 18–19, gives (4.13)–(4.17) and conjectures the formulas (4.19)–(4.24) for every integer m greater than one. Section 5, p. 22, asks for proof by explicit values of the constants."
+        },
+        "dependencies": "Equation (4.18) follows by subtracting (4.14) from Q times (4.13), giving Q a_0 plus the even-index sum equal to Q. The target uses Mathlib reals, natural arithmetic and finite operations. The pinned solution cites the upstream result.",
+        "domains": "Natural-number halves implement the manuscript floors. The sums, products, factorials and bracket indices are confined to their given ranges. Couplings, coefficient witnesses and unknown coordinates are real.",
+        "evidence": {
+          "audit_sha256": "ab76b6b360abea2706eeb14ec988038fa90c98caa943ed96f5ba860eac5935ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "939f8cae8ef7eaf20784f0797045721b58a17a300f6165807b24a37305f116cc"
+        },
+        "nonvacuity": "The statement quantifies over nonempty ranges of positive parameters, requires existence for each such pair, and uses a denominator with strictly positive leading term and positive remaining terms.",
+        "preparer": "site-publication-8b6792dec7b3749da9af2ad2787eb42b24b2f0eb",
+        "reviewer": "site-review-TFe5Pd7FPJZR9xx-GJNhPb5rLYR_15ONqmTs-xgSOsY",
+        "source_sha256": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824",
+        "target_digest": "2c3af10719c32d3ac28c187602de6f87ff7f527f42f6c9de429d6a487e89b3cf"
+      },
       "source": {
         "authors": [
           "C. Quesne"
@@ -34,7 +58,7 @@
         "revision": "8b6792dec7b3749da9af2ad2787eb42b24b2f0eb",
         "sha256": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c3af10719c32d3ac28c187602de6f87ff7f527f42f6c9de429d6a487e89b3cf"
     }
   }

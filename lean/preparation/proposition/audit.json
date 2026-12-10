@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint m = 2 is included. The order m = 1 is treated as a finite example in (4.11) and lies outside this conjecture.",
+      "clause": "parameter-domains",
+      "conclusion": "A single pair of witness functions for each m serves all positive coupling and curvature pairs, with existence and agreement on the displayed coordinates.",
+      "definitions": "Q is the coupling rescaled as in §3.1 before (3.27), κ is the spherical curvature and a has real coordinates indexed by naturals.",
+      "dependencies": "The sign of the rescaled Q follows from the positive source coupling and the positive rescaling divisor in the paper's physical parameter range.",
+      "hypotheses": "The guards 2 ≤ m, 0 < Q and 0 < κ agree with §4.2's integral m > 1 and the parameter setup of §§2 and 3.1.",
+      "nonvacuity": "For each eligible m the pair Q = κ = 1 is admissible, and the target requires a solution for this pair and every other positive pair.",
+      "quantifiers": "The outer binder ranges over every natural m at least two. The coefficient witnesses precede the universal binders for the real Q and κ.",
+      "scope_and_credit": "Quesne supplies the spherical parameter domain. The quantifier order follows the uniform reading registered in TrureTuring issue #17076.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last permitted k the j interval is empty. The corresponding bracket reduces to its leading constant one.",
+      "clause": "positive-constant-ranges",
+      "conclusion": "The domain of positive c entries becomes j ≤ μ − k for odd m and j ≤ μ − k − 1 for even m, exactly the bracket lengths in (4.21) and (4.24).",
+      "definitions": "Lean uses b j and c k j for the manuscript's b_j and c_j with superscript k. Natural division computes the two floors.",
+      "dependencies": "Finite interval bounds and the parity identities for floor((m − 1)/2) give the printed positive-coefficient domains.",
+      "hypotheses": "Strict positivity applies on the displayed ranges. The witnesses occur before Q and κ in the top-level target.",
+      "nonvacuity": "For every eligible order the b interval contains j = 1. Each coefficient of a nonempty bracket is constrained to be positive.",
+      "quantifiers": "For fixed m, quantify over j from one through μ for b and over k up to floor((m − 1)/2), then j from one through floor((m − 1)/2) − k for c.",
+      "scope_and_credit": "The positivity condition appears after (4.24) on p. 19. The fixed proof constructs bValue and cValue as explicit witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the interior interval guards have no elements. The last equation and the first two equations still constrain three coordinates.",
+      "clause": "linear-system",
+      "conclusion": "The odd branch of (4.17) sets 2κ a_(m−2) − Q a_(m−1) − 2κ a_m equal to zero. The even branch sets κ a_(m−1) − Q a_m equal to zero.",
+      "definitions": "System preserves (4.13) and (4.14), the sum beginning at k + 1 in (4.15), and the two odd-index terms in (4.16).",
+      "dependencies": "The selectors are (1 − (−1)^m)/2 and (1 + (−1)^m)/2. Subtracting (4.14) from Q times (4.13) gives Q a_0 plus the even-index sum equal to Q, which is (4.18).",
+      "hypotheses": "The equations constrain real coordinates with the given m, Q and κ. Their index bounds keep all active coordinates in the finite tuple.",
+      "nonvacuity": "The forcing term one in (4.13) rules out the zero tuple, and the overall target explicitly requires a solution at each allowed parameter pair.",
+      "quantifiers": "The two interior families require integer k in the closed intervals 1 through floor((m − 1)/2) and 1 through μ − 1, respectively.",
+      "scope_and_credit": "The source is §4.2 p. 18, with the redundancy of (4.18) stated at the start of p. 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sum contributes zero and the series equals one. Lean's empty product equals one.",
+      "clause": "normalized-notation",
+      "conclusion": "The abbreviation reproduces the common denominator in (4.19)–(4.24), and the same series specializes to the odd-index numerator brackets.",
+      "definitions": "series expands S_n with leading Q^(2n) and powers κ^j Q^(2(n−j)). delta is the instance S_μ(b). The products are written inside OddForm and EvenForm.",
+      "dependencies": "The ranges in OddForm and EvenForm implement the displayed products by substituting manuscript r = Lean r + 1.",
+      "hypotheses": "For the denominator n is μ and the coefficient family b is positive on 1 through μ. Both physical parameters are strictly positive.",
+      "nonvacuity": "The leading term Q^(2μ) is strictly positive, and each summand in the denominator is positive on its range.",
+      "quantifiers": "The sum uses j from one to n for a nonnegative length n. Each product uses one-based indices r from one up to its stated length.",
+      "scope_and_credit": "S_n, D_μ and the parity superscripts are manuscript abbreviations for the repeated expressions on paper p. 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = μ the product in (4.20) is empty and the bracket in (4.21) equals one. The last factorial denominators are 1! and 0!, respectively.",
+      "clause": "odd-closed-forms",
+      "conclusion": "Equation (4.19) gives a_0 as the full product over the common denominator. For (4.20) the factor is κ^k Q with factorial bottom (2μ−2k+1)!. In (4.21) it is κ^k times the bracket with factorial bottom (2μ−2k)!.",
+      "definitions": "OddForm uses the factors Q² + 4r²κ at one-based r. The bracket for a_(2k+1) has degree μ − k in Q² with the displayed κ weights.",
+      "dependencies": "The positive denominator follows from delta and the coefficient ranges. Factorial and length expressions have the stated integer values on these ranges.",
+      "hypotheses": "ClosedForms activates OddForm when m modulo two is one. The positive Q, κ and denominator apply throughout.",
+      "nonvacuity": "The first eligible odd order m = 3 is covered. The terms a_(2k+1) for k = 0 through μ include both a_1 and a_m.",
+      "quantifiers": "The odd branch has m = 2μ + 1. The even-index family uses 1 ≤ k ≤ μ and the odd-index family uses 0 ≤ k ≤ μ.",
+      "scope_and_credit": "These are the three conjectured odd-order formulas (4.19)–(4.21) on p. 19. The example m = 3 is in (4.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = μ the even-index expression has an empty product and factorial bottom 0!. At k = μ − 1 the odd-index bracket equals one and its factorial bottom is 1!.",
+      "clause": "even-closed-forms",
+      "conclusion": "Equation (4.22) gives a_0 as the full product. Formula (4.23) uses κ^k Q and factorial bottom (2μ−2k)!. Formula (4.24) uses κ^k Q² times the bracket and factorial bottom (2μ−2k−1)!.",
+      "definitions": "EvenForm uses factors Q² + (2r−1)²κ at one-based r, and its odd-index bracket has degree μ − k − 1 in Q² with the displayed κ weights.",
+      "dependencies": "Equation (4.23) supplies the same sequence of odd-square factors as (4.22), and (4.11) and (B.1) confirm its first two full products.",
+      "hypotheses": "ClosedForms activates EvenForm when m modulo two is zero. The positive Q, κ and denominator apply throughout.",
+      "nonvacuity": "At m = 2 the branch includes a_0, a_1 and a_2. Its full product Q² + κ agrees with the example (4.11).",
+      "quantifiers": "The even branch has m = 2μ. Its even-index family uses 1 ≤ k ≤ μ and its odd-index family uses 0 ≤ k < μ.",
+      "scope_and_credit": "These are Quesne's even-order formulas (4.22)–(4.24) on p. 19, with the repeated factors and bracket expressed by the manuscript's definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinate zero and coordinate m are both included. Entries of a function outside the finite tuple are irrelevant to the displayed equations and uniqueness.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The system has one finite tuple and every solution has the stated parity formulas. Coordinate agreement through m is precisely uniqueness of the tuple.",
+      "definitions": "A finite solution tuple is represented by any extension to a natural-indexed real function. System mentions only coordinates through m.",
+      "dependencies": "ClosedForms chooses the correct branch by m modulo two. Each branch covers a_0 and all positive even and odd indices through m.",
+      "hypotheses": "The premise of each universal implication is satisfaction of System. The existential conjunct requires a function satisfying those same equations.",
+      "nonvacuity": "The existential conjunct rules out vacuous implications from an inconsistent system. The known m = 2 tuple is an explicit source example.",
+      "quantifiers": "For each fixed m and positive pair Q, κ, the first conjunct is existential, the second ranges over every solution, and the third over every pair of solutions and coordinates i ≤ m.",
+      "scope_and_credit": "Quesne's phrase 'the solution' and the fixed issue #17076 support this reading. The p. 22 request for explicit values is met by the fixed proof's coefficient witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "939f8cae8ef7eaf20784f0797045721b58a17a300f6165807b24a37305f116cc",
+  "repository": "lean4human/L4H-20261209-210312-F71E-QuesneKeplerCoulombSphereQESCoefficients",
+  "reviewer_operation": "site-review-TFe5Pd7FPJZR9xx-GJNhPb5rLYR_15ONqmTs-xgSOsY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the spherical sign and real domains in §§2 and 3.1, the m + 1 coefficient equations in (4.13)–(4.17), the redundancy of (4.18), and all six conjectured formulas (4.19)–(4.24), including positivity, parameter independence and the full finite tuple. The cases in (4.11) and Appendix B confirm the endpoint conventions. Section 5 asks for explicit values as a means of proving this same conjecture. The pinned general proof supplies those witnesses. Section 5 separately asks about applying the methods in hyperbolic space.",
+  "source_digest": "31eeb873c8e7735ad45faa6ca6fcf052f722bdb040e8e0b4a8711f86f865c824",
+  "target_id": "proposition"
+}
